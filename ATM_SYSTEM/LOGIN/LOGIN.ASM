@@ -1,0 +1,147 @@
+;====================================================
+; LOGIN MODULE
+;====================================================
+
+
+LOGIN PROC
+
+
+LOGIN_START:
+
+
+LEA DX,ACCOUNT_NUMBER
+MOV AH,09H
+INT 21H
+
+
+
+LEA DX,ENTER_PIN
+MOV AH,09H
+INT 21H
+
+
+
+; Read 4 digit PIN
+
+LEA SI,INPUT_PIN
+
+MOV CX,4
+
+
+
+READ_PIN:
+
+
+MOV AH,01H
+
+INT 21H
+
+
+MOV [SI],AL
+
+INC SI
+
+
+LOOP READ_PIN
+
+
+
+; Compare PIN
+
+LEA SI,PIN_VALUE
+
+LEA DI,INPUT_PIN
+
+
+MOV CX,4
+
+
+
+CHECK_PIN:
+
+
+MOV AL,[SI]
+
+CMP AL,[DI]
+
+JNE WRONG_LOGIN
+
+
+INC SI
+
+INC DI
+
+
+LOOP CHECK_PIN
+
+
+
+; SUCCESS
+
+
+LEA DX,LOGIN_SUCCESS
+
+MOV AH,09H
+
+INT 21H
+
+
+MOV SESSION_ACTIVE,1
+
+
+CALL PAUSE_SCREEN
+
+
+JMP MAIN_MENU
+
+
+
+;----------------------------
+; WRONG PIN
+;----------------------------
+
+
+WRONG_LOGIN:
+
+
+LEA DX,WRONG_PIN
+
+MOV AH,09H
+
+INT 21H
+
+
+
+DEC ATTEMPTS
+
+
+
+CMP ATTEMPTS,0
+
+JE CARD_BLOCKED
+
+
+
+CALL PAUSE_SCREEN
+
+
+JMP LOGIN_START
+
+
+
+
+CARD_BLOCKED:
+
+
+LEA DX,CARD_BLOCK
+
+MOV AH,09H
+
+INT 21H
+
+
+JMP EXIT_PROGRAM
+
+
+
+LOGIN ENDP

@@ -1,0 +1,79 @@
+;====================================================
+; DEPOSIT MODULE
+;====================================================
+
+
+DEPOSIT PROC
+
+
+
+LEA DX,DEPOSIT_MSG
+
+MOV AH,09H
+
+INT 21H
+
+
+
+CALL READ_NUMBER
+
+
+
+CMP AX,0
+
+JE INVALID_DEPOSIT
+
+
+
+ADD BALANCE,AX
+
+ADD AVAILABLE,AX
+
+
+
+MOV LAST_AMOUNT,AX
+
+MOV LAST_TRANSACTION,2
+
+
+
+CALL ADD_TRANSACTION
+
+
+
+LEA DX,DEPOSIT_SUCCESS
+
+MOV AH,09H
+
+INT 21H
+
+
+
+CALL PAUSE_SCREEN
+
+
+JMP MAIN_MENU
+
+
+
+
+
+INVALID_DEPOSIT:
+
+
+LEA DX,INVALID_AMOUNT
+
+MOV AH,09H
+
+INT 21H
+
+
+
+CALL PAUSE_SCREEN
+
+
+JMP MAIN_MENU
+
+
+
+DEPOSIT ENDP

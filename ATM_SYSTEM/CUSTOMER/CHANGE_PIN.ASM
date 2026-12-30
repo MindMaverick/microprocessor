@@ -1,0 +1,168 @@
+;====================================================
+; CHANGE PIN MODULE
+;====================================================
+
+
+CHANGE_PIN PROC
+
+
+
+LEA DX,OLD_PIN_MSG
+
+MOV AH,09H
+
+INT 21H
+
+
+
+; Read old PIN
+
+LEA SI,INPUT_PIN
+
+MOV CX,4
+
+
+
+READ_OLD:
+
+
+MOV AH,01H
+
+INT 21H
+
+
+MOV [SI],AL
+
+INC SI
+
+
+LOOP READ_OLD
+
+
+
+; Compare old PIN
+
+
+LEA SI,PIN_VALUE
+
+LEA DI,INPUT_PIN
+
+MOV CX,4
+
+
+
+CHECK_OLD:
+
+
+MOV AL,[SI]
+
+CMP AL,[DI]
+
+JNE WRONG_OLD_PIN
+
+
+INC SI
+
+INC DI
+
+
+LOOP CHECK_OLD
+
+
+
+; New PIN
+
+
+LEA DX,NEW_PIN_MSG
+
+MOV AH,09H
+
+INT 21H
+
+
+
+LEA SI,INPUT_PIN
+
+MOV CX,4
+
+
+
+READ_NEW:
+
+
+MOV AH,01H
+
+INT 21H
+
+
+MOV [SI],AL
+
+INC SI
+
+
+LOOP READ_NEW
+
+
+
+; Update PIN
+
+
+LEA SI,INPUT_PIN
+
+LEA DI,PIN_VALUE
+
+MOV CX,4
+
+
+
+SAVE_PIN:
+
+
+MOV AL,[SI]
+
+MOV [DI],AL
+
+
+INC SI
+
+INC DI
+
+
+LOOP SAVE_PIN
+
+
+
+LEA DX,PIN_CHANGED
+
+MOV AH,09H
+
+INT 21H
+
+
+
+CALL PAUSE_SCREEN
+
+
+JMP MAIN_MENU
+
+
+
+
+WRONG_OLD_PIN:
+
+
+LEA DX,WRONG_PIN
+
+MOV AH,09H
+
+INT 21H
+
+
+CALL PAUSE_SCREEN
+
+
+JMP MAIN_MENU
+
+
+
+CHANGE_PIN ENDP

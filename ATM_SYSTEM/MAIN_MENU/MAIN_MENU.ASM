@@ -1,0 +1,96 @@
+;====================================================
+; MAIN MENU MODULE
+;====================================================
+
+
+MAIN_MENU PROC
+
+
+MENU_START:
+
+
+LEA DX,MENU_TEXT
+
+MOV AH,09H
+
+INT 21H
+
+
+
+MOV AH,01H
+
+INT 21H
+
+
+
+CMP AL,'1'
+JE BALANCE_INQUIRY
+
+
+
+CMP AL,'2'
+JE WITHDRAW
+
+
+
+CMP AL,'3'
+JE DEPOSIT
+
+
+
+CMP AL,'4'
+JE CHANGE_PIN
+
+
+
+CMP AL,'5'
+JE MINI_STATEMENT
+
+
+
+CMP AL,'6'
+JE FUND_TRANSFER
+
+
+
+CMP AL,'7'
+JE BILL_PAYMENT
+
+
+
+CMP AL,'8'
+JE MOBILE_RECHARGE
+
+
+
+CMP AL,'9'
+JE ADMIN_PANEL
+
+
+
+CMP AL,'0'
+JE EXIT_PROGRAM
+
+
+
+
+INVALID_MENU:
+
+
+LEA DX,INVALID_CHOICE
+
+MOV AH,09H
+
+INT 21H
+
+
+
+CALL PAUSE_SCREEN
+
+
+
+JMP MENU_START
+
+
+
+MAIN_MENU ENDP

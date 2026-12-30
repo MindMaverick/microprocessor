@@ -1,0 +1,77 @@
+;====================================================
+; ATM VARIABLES
+;====================================================
+
+
+; PIN
+
+PIN_VALUE DB '1234'
+
+
+INPUT_PIN DB 4 DUP(0)
+
+
+
+; ACCOUNT
+
+ACCOUNT_NUMBER DB '123456$'
+
+
+
+; BALANCE
+
+
+BALANCE DW 10000
+
+
+AVAILABLE DW 10000
+
+
+HOLD_BAL DW 0
+
+
+
+; WITHDRAW
+
+
+DAILY_WITHDRAW DW 0
+
+
+DAILY_LIMIT DW 50000
+
+
+
+; TRANSACTION
+
+
+LAST_TRANSACTION DB 0
+
+
+LAST_AMOUNT DW 0
+
+
+TRANSACTION_COUNT DB 0
+
+
+
+; HISTORY
+
+
+TRANS_TYPE DB 5 DUP(0)
+
+
+TRANS_AMOUNT DW 5 DUP(0)
+
+
+
+; LOGIN
+
+
+ATTEMPTS DB 3
+
+
+
+; SESSION
+
+
+SESSION_ACTIVE DB 0

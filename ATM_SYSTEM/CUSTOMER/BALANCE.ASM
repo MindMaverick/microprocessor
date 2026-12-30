@@ -1,0 +1,60 @@
+;====================================================
+; BALANCE INQUIRY MODULE
+;====================================================
+
+
+BALANCE_INQUIRY PROC
+
+
+LEA DX,BALANCE_MSG
+
+MOV AH,09H
+
+INT 21H
+
+
+
+MOV AX,BALANCE
+
+CALL PRINT_NUMBER
+
+
+
+LEA DX,BALANCE_TK
+
+MOV AH,09H
+
+INT 21H
+
+
+
+LEA DX,AVAILABLE_MSG
+
+MOV AH,09H
+
+INT 21H
+
+
+
+MOV AX,AVAILABLE
+
+CALL PRINT_NUMBER
+
+
+
+LEA DX,BALANCE_TK
+
+MOV AH,09H
+
+INT 21H
+
+
+
+CALL PAUSE_SCREEN
+
+
+JMP MAIN_MENU
+
+
+
+BALANCE_INQUIRY ENDP
